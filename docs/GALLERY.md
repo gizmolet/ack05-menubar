@@ -1,4 +1,4 @@
-<p><a href="../README.md"><img src="back-link.webp" alt="Back to the app" width="100%"></a></p>
+<p><a href="../README.md#pictures"><img src="back-link.webp" alt="Back to the app" width="100%"></a></p>
 
 <p><img src="header.webp" alt="App icon: a black key with an orange AFKC sticker, on striped bands. Below it: コーヒー, Away From Keyboard Club" width="100%"></p>
 
@@ -68,4 +68,4 @@ Take it if you like, 5120 × 3200: [with the letters](wallpaper-afkc.jpg) or [wi
 
 <p><a href="wallpaper.jpg"><img src="gallery/wallpaper.webp" alt="The same wallpaper without the letters" width="100%"></a></p>
 
-<p><a href="../README.md"><img src="back-link.webp" alt="Back to the app" width="100%"></a></p>
+<p><a href="../README.md#pictures"><img src="back-link.webp" alt="Back to the app" width="100%"></a></p>

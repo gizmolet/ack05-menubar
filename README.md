@@ -2,7 +2,7 @@
 
 <p><img src="docs/concept-black.webp" alt="The XPPen ACK05 remote in black with an orange AFKC badge: on a desk, the REC key, the dial, in a hand" width="100%"></p>
 
-A small macOS menu bar app for the XPPen ACK05 remote.
+<a name="pictures"></a>A small macOS menu bar app for the XPPen ACK05 remote.
 
 <p><a href="docs/GALLERY.md"><img src="docs/gallery-link.webp" alt="All pictures, one by one, in the gallery" width="100%"></a></p>
 
@@ -45,7 +45,7 @@ The app replaces the program that comes with the [XPPen ACK05](https://www.xp-pe
 
 <p><img src="docs/layout.svg" alt="Technical drawing of the remote: button names K1 to K10, the default shortcuts, the dial that turns left and right, its centre button that switches the mode, and the three modes" width="100%"></p>
 
-Want to write your own client instead? Here are the signals of the remote and what to do in which order.
+<a name="client"></a>Want to write your own client instead? Here are the signals of the remote and what to do in which order.
 
 <p><a href="docs/DEVICE.md"><img src="docs/device-link.webp" alt="Write your own client: the signals of the remote" width="100%"></a></p>
 
@@ -171,8 +171,6 @@ The keys come blank, with a set of stickers in the box. With all respect, that s
 <p><a href="docs/STICKERS.md"><img src="docs/stickers-link.webp" alt="Print the stickers: sizes, a blank template and a ready sheet" width="100%"></a></p>
 
 <p><img src="docs/stickers.webp" alt="The remote next to the printed sticker sheet, the same remote with its matte stickers glued a little crooked, and the white paper edge up close" width="100%"></p>
-
-<sub>Renders, not photos.</sub>
 
 ## Good to know
 

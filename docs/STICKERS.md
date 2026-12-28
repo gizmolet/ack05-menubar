@@ -1,4 +1,4 @@
-<p><a href="../README.md"><img src="back-link.webp" alt="Back to the app" width="100%"></a></p>
+<p><a href="../README.md#stickers-for-the-keys"><img src="back-link.webp" alt="Back to the app" width="100%"></a></p>
 
 # Stickers for the XPPen ACK05
 
@@ -85,4 +85,4 @@ The last rows of the sheet are for trying another mix: ESC, SHOT, PASTE and ENTE
 
 They will not sit perfectly straight. That is fine, mine do not either, not even in a render.
 
-<p><a href="../README.md"><img src="back-link.webp" alt="Back to the app" width="100%"></a></p>
+<p><a href="../README.md#stickers-for-the-keys"><img src="back-link.webp" alt="Back to the app" width="100%"></a></p>

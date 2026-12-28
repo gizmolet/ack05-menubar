@@ -1,4 +1,4 @@
-<p><a href="../README.md"><img src="back-link.webp" alt="Back to the app" width="100%"></a></p>
+<p><a href="../README.md#client"><img src="back-link.webp" alt="Back to the app" width="100%"></a></p>
 
 # XPPen ACK05: signals, and how to write your own client
 
@@ -98,4 +98,4 @@ The steps are for macOS. On Linux and Windows only the calls differ. File names 
 - **Two programs**<br>Start your client while the XPPen program is running. It should say that the remote is taken.
 - **Restart**<br>Restart the computer. The client should come back with its permissions.
 
-<p><a href="../README.md"><img src="back-link.webp" alt="Back to the app" width="100%"></a></p>
+<p><a href="../README.md#client"><img src="back-link.webp" alt="Back to the app" width="100%"></a></p>

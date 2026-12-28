@@ -33,9 +33,7 @@ Ten buttons, one dial, no keyboard in sight.
 
 The app replaces the program that comes with the [XPPen ACK05](https://www.xp-pen.com/product/ack05-wireless-shortcut-remote.html) shortcut remote: ten buttons, a dial with as many modes as you like, one icon in the menu bar and nothing in the Dock.
 
-<p><img src="docs/layout.svg" alt="Technical drawing of the remote: button names K1 to K10, the default shortcuts, the dial that turns left and right, its centre button that switches the mode, and the three modes" width="100%"></p>
-
-<br>
+<p><img src="docs/menubar.webp" alt="The menu bar with the usual white icon and with the orange one at 20% battery or less, and the open menu with the charge in its corner" width="100%"></p>
 
 - **Battery level**<br>Click the icon and the menu shows the charge of the remote. At 20% and below the icon in the menu bar turns orange. It does the same when a permission is missing or `buttons.json` has a mistake, and the first line of the menu says what it is.
 - **Quiet**<br>Menu bar icon only, starts at login, no windows after the setup, no network access.
@@ -45,7 +43,7 @@ The app replaces the program that comes with the [XPPen ACK05](https://www.xp-pe
 - **Exclusive**<br>The remote's factory shortcuts (Ctrl+O, F5 and so on) no longer reach your apps.
 - **Small**<br>Two Swift files, no dependencies.
 
-<p><img src="docs/menubar.webp" alt="The menu bar with the usual white icon and with the orange one at 20% battery or less, and the open menu with the charge in its corner" width="100%"></p>
+<p><img src="docs/layout.svg" alt="Technical drawing of the remote: button names K1 to K10, the default shortcuts, the dial that turns left and right, its centre button that switches the mode, and the three modes" width="100%"></p>
 
 Want to write your own client instead? Here are the signals of the remote and what to do in which order.
 
@@ -58,6 +56,24 @@ The remote is great, hats off to the people who made it. Their program is what g
 ## Install
 
 You need macOS 13 or newer and the Xcode Command Line Tools (`xcode-select --install`).
+
+0. **Or let an AI agent do it**<br>Give it this prompt and skip the steps below.
+
+   ```text
+   Set up my XPPen ACK05 remote with https://github.com/gizmolet/ack05-menubar
+
+   1. Read README.md, build.sh and install.sh first.
+      Tell me in two sentences what they do.
+   2. Check that I have macOS 13 or newer and the Xcode Command Line Tools.
+   3. Ask me to pair the remote over Bluetooth, to quit the XPPen program
+      and to remove it from Login Items.
+   4. Clone the repository and run ./install.sh
+   5. Wait while I switch ACK05 Remote on under Input Monitoring and
+      Accessibility and press Restart. Do not try to do this for me.
+   6. Ask me what I use the remote for, then set the buttons in
+      ~/Library/Application Support/ACK05Remote/buttons.json
+      The folder examples has ready sets.
+   ```
 
 1. **Pair the remote**<br>In System Settings → Bluetooth.
 2. **Quit the XPPen program**<br>Remove it from System Settings → General → Login Items as well. Two programs cannot share one remote.
@@ -94,7 +110,7 @@ Menu bar icon → **Edit buttons…** opens `~/Library/Application Support/ACK05
 
 | Field | Meaning |
 |---|---|
-| `K1` to `K10` | The buttons, named as in the picture. Leave one out and it does nothing. |
+| `K1` to `K10` | The buttons, named as in the drawing above. Leave one out and it does nothing. |
 | `label` | The name shown in the menu. |
 | `keys` | What to press, see below. |
 | `repeat` | `true` repeats the key while the button is held, at your keyboard's speed. |
@@ -154,8 +170,6 @@ The keys come blank, with a set of stickers in the box. With all respect, that s
 
 <p><a href="docs/STICKERS.md"><img src="docs/stickers-link.webp" alt="Print the stickers: sizes, a blank template and a ready sheet" width="100%"></a></p>
 
-<p><img src="docs/sticker-sizes.svg" alt="Technical drawing of the stickers: a small key of 17.2 by 17.8 mm with its sticker of 15 by 15, and the outlines of all five sticker shapes" width="100%"></p>
-
 <p><img src="docs/stickers.webp" alt="The remote next to the printed sticker sheet, the same remote with its matte stickers glued a little crooked, and the white paper edge up close" width="100%"></p>
 
 <sub>Renders, not photos.</sub>
@@ -200,7 +214,7 @@ And thank you to Claude Opus 5.6, on high and extra high effort. By hand I would
 
 ## PS: the concepts
 
-The black one from the top of this page, and one in aluminium. I like the devices of [Teenage Engineering](https://teenage.engineering), and it shows. These are my own drawings and exist only as renders. Neither Teenage Engineering nor XPPen has anything to do with them. All pictures one by one: [docs/GALLERY.md](docs/GALLERY.md).
+The black one from the top of this page, and one in aluminium. I like the devices of [Teenage Engineering](https://teenage.engineering), and it shows. The Japanese word on the front edge, コーヒー, is read "kōhī" and means coffee: the best reason to be away from the keyboard. These are my own drawings and exist only as renders. Neither Teenage Engineering nor XPPen has anything to do with them. All pictures one by one: [docs/GALLERY.md](docs/GALLERY.md).
 
 <p><img src="docs/concept-aluminium.webp" alt="The remote with an aluminium case, a white dial and an orange power switch: upright from above, on a desk, the lit REC key, the badge" width="100%"></p>
 
@@ -211,3 +225,5 @@ The black one from the top of this page, and one in aluminium. I like the device
 <p><img src="docs/concept-clear.webp" alt="The remote in clear, slightly smoky plastic: a dark board, the battery behind the badge, orange domes under clear keys and a see-through orange REC key" width="100%"></p>
 
 <p><img src="docs/concept-clear-light.webp" alt="The clear remote with a white inside and smoky keys, from above on a light desk" width="100%"></p>
+
+This vibe project got a little out of hand, and that was already at the sticker stage. All I wanted at first was stickers I could understand, instead of the ones from the box.

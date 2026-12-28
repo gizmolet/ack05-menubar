@@ -1,0 +1,18 @@
+{
+  "K1":  { "label": "BACK",  "keys": "j" },
+  "K2":  { "label": "STOP",  "keys": "k" },
+  "K3":  { "label": "FWD",   "keys": "l" },
+  "K4":  { "label": "IN",    "keys": "i" },
+  "K5":  { "label": "OUT",   "keys": "o" },
+  "K6":  { "label": "BLADE", "keys": "cmd+b" },
+  "K7":  { "label": "ENTER", "keys": "return" },
+  "K8":  { "label": "UNDO",  "keys": "cmd+z" },
+  "K9":  { "label": "PLAY",  "keys": "space" },
+  "K10": { "label": "BKSP",  "keys": "delete" },
+
+  "dial": [
+    { "label": "frame",  "left": "left",       "right": "right" },
+    { "label": "zoom",   "left": "cmd+-",      "right": "cmd+=" },
+    { "label": "volume", "left": "volumedown", "right": "volumeup" }
+  ]
+}

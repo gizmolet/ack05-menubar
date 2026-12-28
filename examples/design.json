@@ -1,0 +1,18 @@
+{
+  "K1":  { "label": "MOVE",  "keys": "v" },
+  "K2":  { "label": "FRAME", "keys": "f" },
+  "K3":  { "label": "TEXT",  "keys": "t" },
+  "K4":  { "label": "SHIFT", "keys": "shift" },
+  "K5":  { "label": "DUPL",  "keys": "cmd+d" },
+  "K6":  { "label": "GROUP", "keys": "cmd+g" },
+  "K7":  { "label": "ENTER", "keys": "return" },
+  "K8":  { "label": "UNDO",  "keys": "cmd+z" },
+  "K9":  { "label": "PAN",   "keys": "space" },
+  "K10": { "label": "BKSP",  "keys": "delete", "repeat": true },
+
+  "dial": [
+    { "label": "zoom",  "left": "cmd+-", "right": "cmd+=" },
+    { "label": "nudge", "left": "left",  "right": "right" },
+    { "label": "layer", "left": "[",     "right": "]" }
+  ]
+}

@@ -1,0 +1,5 @@
+build/
+previous/
+remote-log.txt
+.DS_Store
+.claude/

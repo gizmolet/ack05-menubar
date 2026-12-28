@@ -1,0 +1,18 @@
+{
+  "K1":  { "label": "ESC",   "keys": "escape" },
+  "K2":  { "label": "SHOT",  "keys": "cmd+ctrl+shift+4" },
+  "K3":  { "label": "PASTE", "keys": "cmd+v" },
+  "K4":  { "label": "MUTE",  "keys": "mute" },
+  "K5":  { "label": "COPY",  "keys": "cmd+c" },
+  "K6":  { "label": "TAB",   "keys": "tab" },
+  "K7":  { "label": "ENTER", "keys": "return" },
+  "K8":  { "label": "UNDO",  "keys": "cmd+z" },
+  "K9":  { "label": "REC",   "keys": "opt+space" },
+  "K10": { "label": "WORD",  "keys": "opt+delete", "repeat": true },
+
+  "dial": [
+    { "label": "volume", "left": "volumedown", "right": "volumeup" },
+    { "label": "zoom",   "left": "cmd+-",      "right": "cmd+=" },
+    { "label": "scroll", "left": "pageup",     "right": "pagedown" }
+  ]
+}

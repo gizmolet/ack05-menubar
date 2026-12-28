@@ -1,10 +1,10 @@
 <p><img src="docs/header.webp" alt="App icon: a black key with an orange AFKC sticker, on striped bands. Below it: コーヒー, Away From Keyboard Club" width="100%"></p>
 
-<p><img src="docs/concept-black.webp" alt="The XPPen ACK05 remote in black with an orange AFKC badge: on a desk, the REC key, the dial, in a hand" width="100%"></p>
+<p><img src="docs/gallery/hero.webp" alt="The XPPen ACK05 remote in black with an orange AFKC badge, on a dark desk" width="100%"></p>
 
-<a name="pictures"></a>A small macOS menu bar app for the XPPen ACK05 remote.
+<p><a name="pictures"></a><a href="docs/GALLERY.md"><img src="docs/gallery-link.webp" alt="All pictures, one by one, in the gallery" width="100%"></a></p>
 
-<p><a href="docs/GALLERY.md"><img src="docs/gallery-link.webp" alt="All pictures, one by one, in the gallery" width="100%"></a></p>
+A small macOS menu bar app for the XPPen ACK05 remote.
 
 <details>
 <summary><b>For the lazy</b>: a prompt for your AI agent. But I put real work into these renders, so please scroll too.</summary>
@@ -208,11 +208,15 @@ The first table of signals came from [junosuarez/xppen-ack05](https://github.com
 
 And thank you to Claude Opus 5.6, on high and extra high effort. By hand I would never have got this far, and I would have had far less fun. I really enjoyed making this.
 
-[MIT](LICENSE). Not made by or connected with XPPen; the names belong to their owners.
+[MIT](LICENSE). A fan project, not an official product of XPPen or Teenage Engineering; the names belong to their owners.
 
 ## PS: the concepts
 
-The black one from the top of this page, and one in aluminium. I like the devices of [Teenage Engineering](https://teenage.engineering), and it shows. The Japanese word on the front edge, コーヒー, is read "kōhī" and means coffee: the best reason to be away from the keyboard. These are my own drawings and exist only as renders. Neither Teenage Engineering nor XPPen has anything to do with them. All pictures one by one: [docs/GALLERY.md](docs/GALLERY.md).
+I drew these for fun, and they exist only as renders. Two things inspired me: how handy this remote is, and the look of the devices by [Teenage Engineering](https://teenage.engineering). Take them as a small tribute and a thank you to both.
+
+The orange word on the front edge is a nod to their EP–133 K.O. II. That one says サンプラー, Japanese for "sampler". Mine says コーヒー, "coffee": the best reason to be away from the keyboard.
+
+All pictures one by one: [docs/GALLERY.md](docs/GALLERY.md).
 
 <p><img src="docs/concept-aluminium.webp" alt="The remote with an aluminium case, a white dial and an orange power switch: upright from above, on a desk, the lit REC key, the badge" width="100%"></p>
 

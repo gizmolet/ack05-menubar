@@ -146,22 +146,32 @@ func columns(_ left: String, _ right: String, width: CGFloat, dim: Bool = false)
 }
 /// The narrowest width in which no line of the menu runs into its right column
 func columnWidth(_ lines: [(String, String)]) -> CGFloat { let f = [NSAttributedString.Key.font: NSFont.menuFont(ofSize: 0)]; return max(190, lines.map { ($0.0 as NSString).size(withAttributes: f).width + ($0.1 as NSString).size(withAttributes: f).width + 28 }.max() ?? 0).rounded(.up) }
+/// What the dial does to the left and to the right: two columns of the same width with a line between them, the text in the middle of each
+enum Dial {
+    static let pad: CGFloat = 8, head = ("↺", "↻")
+    static func half(_ p: [(String, String)]) -> CGFloat { (p.flatMap { [$0.0, $0.1] }.map { ($0 as NSString).size(withAttributes: [.font: Row.font]).width }.max() ?? 0).rounded(.up) + 2 * pad }
+    /// edge is the right end of the second column
+    static func draw(_ p: (String, String), half: CGFloat, edge: CGFloat, y: CGFloat, height: CGFloat, color: NSColor, line: NSColor) {
+        for (s, x) in [(p.0, edge - 1.5 * half), (p.1, edge - 0.5 * half)] { let t = NSAttributedString(string: s, attributes: [.font: Row.font, .foregroundColor: color]), z = t.size(); t.draw(at: NSPoint(x: x - z.width / 2, y: y + (height - z.height) / 2)) }
+        line.setFill(); NSRect(x: (edge - half).rounded(), y: y, width: 1, height: height).fill()
+    }
+}
 /// A line of the menu with text at both ends. macOS keeps a column at the right free for arrows and shortcuts, a plain title never gets there, so these lines are drawn here
 final class Row: NSView {
     static let left: CGFloat = 24, right: CGFloat = 14, gap: CGFloat = 28, font = NSFont.menuFont(ofSize: 0)
-    private let glow = NSVisualEffectView(); let dim: Bool, on: Bool; var texts: (String, String)
+    private let glow = NSVisualEffectView(); let dim: Bool, on: Bool, pair: (String, String)?, half: CGFloat; var texts: (String, String)
     var lit = false { didSet { glow.isHidden = !lit; needsDisplay = true } }
-    init(_ l: String, _ r: String = "", dim: Bool = false, on: Bool = false) {
-        texts = (l, r); self.dim = dim; self.on = on; super.init(frame: NSRect(x: 0, y: 0, width: 0, height: 22)); autoresizingMask = [.width]; fit()
+    init(_ l: String, _ r: String = "", dim: Bool = false, on: Bool = false, pair: (String, String)? = nil, half: CGFloat = 0) {
+        texts = (l, r); self.dim = dim; self.on = on; self.pair = pair; self.half = half; super.init(frame: NSRect(x: 0, y: 0, width: 0, height: 22)); autoresizingMask = [.width]; fit()
         glow.material = .selection; glow.state = .active; glow.isEmphasized = true; glow.isHidden = true; glow.wantsLayer = true; glow.layer?.cornerRadius = 5; glow.frame = bounds.insetBy(dx: 5, dy: 0); glow.autoresizingMask = [.width]; addSubview(glow)
         let t = Text(frame: bounds); t.row = self; t.autoresizingMask = [.width]; addSubview(t)
     }
     required init?(coder: NSCoder) { fatalError() }
     func set(_ l: String, _ r: String) { if texts != (l, r) { texts = (l, r); fit(); subviews.last?.needsDisplay = true } }
-    private func fit() { let w = [texts.0, texts.1].map { ceil(($0 as NSString).size(withAttributes: [.font: Row.font]).width) }; setFrameSize(NSSize(width: max(230, frame.width, Row.left + w[0] + (w[1] > 0 ? Row.gap + w[1] : 0) + Row.right), height: 22)) }
+    private func fit() { let w = [texts.0, texts.1].map { ceil(($0 as NSString).size(withAttributes: [.font: Row.font]).width) }; setFrameSize(NSSize(width: max(230, frame.width, Row.left + w[0] + (pair != nil ? Row.gap + 2 * half - 2 * Dial.pad : w[1] > 0 ? Row.gap + w[1] : 0) + Row.right), height: 22)) }
     override var needsDisplay: Bool { didSet { subviews.last?.needsDisplay = true } }
     override func mouseUp(with e: NSEvent) { guard let i = enclosingMenuItem, i.isEnabled, let m = i.menu else { return }; m.cancelTracking(); m.performActionForItem(at: m.index(of: i)) }
-    override func accessibilityLabel() -> String? { "\(texts.0) \(texts.1)" }
+    override func accessibilityLabel() -> String? { pair.map { on || !dim ? "\(texts.0), left \($0.0), right \($0.1)" : texts.0 } ?? "\(texts.0) \(texts.1)" }
     /// Lies above the highlight
     final class Text: NSView {
         weak var row: Row?
@@ -170,6 +180,7 @@ final class Row: NSView {
             guard let r = row else { return }; let main = r.lit ? NSColor.selectedMenuItemTextColor : r.dim ? .secondaryLabelColor : .labelColor, side = r.lit ? NSColor.selectedMenuItemTextColor : r.dim ? .labelColor : .secondaryLabelColor
             func put(_ s: String, _ c: NSColor, _ x: (CGFloat) -> CGFloat) { let t = NSAttributedString(string: s, attributes: [.font: Row.font, .foregroundColor: c]), z = t.size(); t.draw(at: NSPoint(x: x(z.width), y: (bounds.height - z.height) / 2)) }
             put(r.texts.0, main) { _ in Row.left }; put(r.texts.1, side) { self.bounds.width - Row.right - $0 }
+            if let p = r.pair { Dial.draw(p, half: r.half, edge: bounds.width - Row.right + Dial.pad, y: 0, height: bounds.height, color: r.lit ? main : .secondaryLabelColor, line: r.lit ? .clear : .separatorColor) }
             if r.on, let k = NSImage(systemSymbolName: "checkmark", accessibilityDescription: nil)?.withSymbolConfiguration(NSImage.SymbolConfiguration(pointSize: 10, weight: .bold).applying(.init(paletteColors: [main]))) { k.draw(in: NSRect(x: 15 - k.size.width / 2, y: (bounds.height - k.size.height) / 2, width: k.size.width, height: k.size.height)) }
         }
     }
@@ -256,11 +267,11 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func header(_ i: NSMenuItem) { i.title = state.line; if let v = i.view as? Row { v.set(state.line, state.charge) } else { i.view = Row(state.line, state.charge, dim: true) } }
     func menu(_ m: NSMenu, willHighlight item: NSMenuItem?) { for i in m.items { if let v = i.view as? Row, v.lit != (i === item && i.isEnabled) { v.lit.toggle() } } }
     func menuNeedsUpdate(_ m: NSMenu) {
-        let dial = (player.buttons?.modes ?? []).map { ($0.label, "\($0.left.text)   \($0.right.text)") }
+        let dial = (player.buttons?.modes ?? []).map { ($0.left.text, $0.right.text) }, half = Dial.half(dial)
         m.removeAllItems(); func add(_ s: String, _ a: Selector? = nil, on: Bool = false, tag: Int = 0) { let i = NSMenuItem(title: s, action: a, keyEquivalent: ""); i.target = self; i.isEnabled = a != nil; i.state = on ? .on : .off; i.tag = tag; m.addItem(i) }
         if state.connected { battery.ask(after: 5) }; add(state.line); top = m.items.first; header(m.items[0]); if !state.ready { add("What is missing…", #selector(showSetup)) }; m.addItem(.separator())
         if let b = player.buttons {
-            add("Dial"); for (i, x) in b.modes.enumerated() { add(x.label, #selector(pick(_:)), on: i == player.mode, tag: i); m.items.last?.view = Row(dial[i].0, dial[i].1, on: i == player.mode) }
+            add("Dial"); m.items.last?.view = Row("Dial", dim: true, pair: Dial.head, half: half); for (i, x) in b.modes.enumerated() { add(x.label, #selector(pick(_:)), on: i == player.mode, tag: i); m.items.last?.view = Row(x.label, on: i == player.mode, pair: dial[i], half: half) }
             m.addItem(.separator()); let sub = NSMenu(); sub.autoenablesItems = false; let keys = Buttons.names.compactMap { b.keys[$0] }
             for k in keys { let i = NSMenuItem(title: k.label, action: nil, keyEquivalent: ""); i.view = Row(k.label, k.action.text); i.isEnabled = false; sub.addItem(i) }
             let i = NSMenuItem(title: "Buttons", action: nil, keyEquivalent: ""); i.submenu = sub; m.addItem(i)
@@ -331,19 +342,19 @@ if let i = args.firstIndex(of: "--snapshot"), args.count > i + 1 {
     }
     /// The open menu, drawn with the same lines as the real one
     final class Sheet: NSView {
-        let rows: [(NSAttributedString?, Bool, Bool)], w: CGFloat; init(_ r: [(NSAttributedString?, Bool, Bool)], _ w: CGFloat) { rows = r; self.w = w; super.init(frame: NSRect(x: 0, y: 0, width: w + 44, height: CGFloat(r.reduce(0) { $0 + ($1.0 == nil ? 11 : 22) }) + 12)) }; required init?(coder: NSCoder) { nil }
+        let rows: [(NSAttributedString?, Bool, Bool)], w: CGFloat, pairs: [Int: (String, String)], half: CGFloat; init(_ r: [(NSAttributedString?, Bool, Bool)], _ w: CGFloat, _ p: [Int: (String, String)], _ h: CGFloat) { rows = r; self.w = w; pairs = p; half = h; super.init(frame: NSRect(x: 0, y: 0, width: w + 44, height: CGFloat(r.reduce(0) { $0 + ($1.0 == nil ? 11 : 22) }) + 12)) }; required init?(coder: NSCoder) { nil }
         override func draw(_ r: NSRect) {
             let b = bounds.insetBy(dx: 0.5, dy: 0.5), s = NSBezierPath(roundedRect: b, xRadius: 9, yRadius: 9); NSColor(white: 0.145, alpha: 1).setFill(); s.fill(); NSColor(white: 1, alpha: 0.2).setStroke(); s.stroke(); var y = bounds.maxY - 6
-            for (t, on, more) in rows {
+            for (n, (t, on, more)) in rows.enumerated() {
                 guard let t else { y -= 11; NSColor(white: 1, alpha: 0.16).setFill(); NSRect(x: 12, y: y + 5, width: bounds.width - 24, height: 1).fill(); continue }
-                y -= 22; t.draw(with: NSRect(x: 24, y: y + 6, width: w + 2, height: 20), options: [])
+                y -= 22; t.draw(with: NSRect(x: 24, y: y + 6, width: w + 2, height: 20), options: []); if let p = pairs[n] { Dial.draw(p, half: half, edge: 24 + w + Dial.pad, y: y, height: 22, color: .secondaryLabelColor, line: NSColor(white: 1, alpha: 0.16)) }
                 for (show, n, x) in [(on, "checkmark", CGFloat(9)), (more, "chevron.right", w + 16)] where show { if let m = NSImage(systemSymbolName: n, accessibilityDescription: nil)?.withSymbolConfiguration(NSImage.SymbolConfiguration(pointSize: 10.5, weight: .semibold).applying(.init(paletteColors: [.white]))) { m.draw(at: NSPoint(x: x, y: y + 11 - m.size.height / 2), from: .zero, operation: .sourceOver, fraction: 1) } }
             }
         }
     }
     if let b = try? Buttons(Data(contentsOf: defaultsURL)) {
-        let dial = b.modes.map { ($0.label, "\($0.left.text)   \($0.right.text)") }, w = columnWidth(dial + [("Remote connected", "charging 100%")]); func one(_ s: String) -> NSAttributedString { columns(s, "", width: w) }
-        save(Sheet([(columns("Remote connected", "99%", width: w, dim: true), false, false), (nil, false, false), (columns("Dial", "", width: w, dim: true), false, false)] + dial.enumerated().map { (columns($1.0, $1.1, width: w), $0 == 0, false) } + [(nil, false, false), (one("Buttons"), false, true), (one("Edit buttons…"), false, false), (one("Show settings folder"), false, false), (nil, false, false), (one("Pause"), false, false), (one("Launch at login"), true, false), (one("Quit"), false, false)], w), "menu.png")
+        let dial = b.modes.map { ($0.label, "") }, pairs = b.modes.map { ($0.left.text, $0.right.text) }, half = Dial.half(pairs), w = max(columnWidth([("Remote connected", "charging 100%")]), (dial.map { ($0.0 as NSString).size(withAttributes: [.font: Row.font]).width }.max() ?? 0).rounded(.up) + Row.gap + 2 * half - 2 * Dial.pad); func one(_ s: String) -> NSAttributedString { columns(s, "", width: w) }
+        save(Sheet([(columns("Remote connected", "99%", width: w, dim: true), false, false), (nil, false, false), (columns("Dial", "", width: w, dim: true), false, false)] + dial.enumerated().map { (columns($1.0, $1.1, width: w), $0 == 0, false) } + [(nil, false, false), (one("Buttons"), false, true), (one("Edit buttons…"), false, false), (one("Show settings folder"), false, false), (nil, false, false), (one("Pause"), false, false), (one("Launch at login"), true, false), (one("Quit"), false, false)], w, Dictionary(uniqueKeysWithValues: ([Dial.head] + pairs).enumerated().map { ($0 + 2, $1) }), half), "menu.png")
     }
     save(Bar(menuIcon, "Usual"), "bar-usual.png"); save(Bar(orangeIcon, "Battery at 20% or less"), "bar-low.png"); exit(0)
 }

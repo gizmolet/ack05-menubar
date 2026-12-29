@@ -1,6 +1,12 @@
-<p><a href="../README.md#stickers-for-the-keys"><img src="back-link.webp" alt="Back to the app" width="100%"></a></p>
+<div align="center">
+
+<picture><source media="(prefers-color-scheme: light)" srcset="lockup-light.webp"><img src="lockup-dark.webp" alt="The app icon, a black key with an orange AFKC sticker, and the words コーヒー, Away From Keyboard Club" width="264"></picture>
 
 # Stickers for the XPPen ACK05
+
+[App](../README.md) · [Set up the buttons](SETUP.md) · **Stickers** · [Gallery](GALLERY.md) · [Your own client](DEVICE.md)
+
+</div>
 
 The remote arrives with ten blank black keys on a grey case. This page has the sizes, a blank template and a ready sheet, so you can print your own labels.
 
@@ -34,7 +40,7 @@ All sizes are in millimetres.
 | Centre button of the dial | about 12.5 across | 12 across | round |
 | Badge on the case, under the dial | free area | 36 × 15 | 2.8 |
 
-The button names are in the [picture in the README](../README.md#ack05-menubar).
+The button names are in the [picture on the setup page](SETUP.md#set-up-the-remote).
 
 The stickers are smaller than the keys on purpose. The edge of a key is rounded, and paper that reaches over the edge comes off under your finger.
 
@@ -85,4 +91,4 @@ The last rows of the sheet are for trying another mix: ESC, SHOT, PASTE and ENTE
 
 They will not sit perfectly straight. That is fine, mine do not either, not even in a render.
 
-<p><a href="../README.md#stickers-for-the-keys"><img src="back-link.webp" alt="Back to the app" width="100%"></a></p>
+[Back to the app](../README.md)

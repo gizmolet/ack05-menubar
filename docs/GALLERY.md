@@ -1,12 +1,20 @@
-<p><a href="../README.md#pictures"><img src="back-link.webp" alt="Back to the app" width="100%"></a></p>
+<div align="center">
 
-<p><img src="header.webp" alt="App icon: a black key with an orange AFKC sticker, on striped bands. Below it: コーヒー, Away From Keyboard Club" width="100%"></p>
+<picture><source media="(prefers-color-scheme: light)" srcset="lockup-light.webp"><img src="lockup-dark.webp" alt="The app icon, a black key with an orange AFKC sticker, and the words コーヒー, Away From Keyboard Club" width="264"></picture>
+
+# Gallery
+
+[App](../README.md) · [Set up the buttons](SETUP.md) · [Stickers](STICKERS.md) · **Gallery** · [Your own client](DEVICE.md)
+
+</div>
 
 All pictures in full size. Renders, not photos.
 
 ## The original
 
 <p><img src="gallery/original-top.webp" alt="The remote as it comes from the factory, blank, from above" width="100%"></p>
+
+<p><img src="gallery/original-stickers.webp" alt="The remote with the round stickers from the box, a little crooked" width="100%"></p>
 
 ## Concept black, plastic
 
@@ -28,11 +36,19 @@ All pictures in full size. Renders, not photos.
 
 <p><img src="gallery/render-top-light.webp" alt="The badge and the dial on the aluminium remote" width="100%"></p>
 
+<p><img src="gallery/aluminium-corner.webp" alt="The front corner of the aluminium remote with the badge, the dial and the port" width="100%"></p>
+
 ## Concept clear
 
 <p><img src="gallery/clear.webp" alt="The remote in clear plastic with its parts inside" width="100%"></p>
 
 <p><img src="gallery/clear-top.webp" alt="The clear remote with a white inside, from above" width="100%"></p>
+
+<p><img src="gallery/clear-keys.webp" alt="Clear keys up close, the orange REC key in the middle" width="49%"> <img src="gallery/clear-dial.webp" alt="The clear dial, the battery and the board under it" width="49%"></p>
+
+## Concept smoky
+
+<p><img src="gallery/smoky-keys.webp" alt="Smoky keys up close with red switches inside" width="49%"> <img src="gallery/smoky-top.webp" alt="The smoky remote upright, seen from above" width="49%"></p>
 
 ## All six
 
@@ -41,6 +57,10 @@ All pictures in full size. Renders, not photos.
 ## Stickers
 
 <p><img src="gallery/stickers-desk.webp" alt="The factory remote with stickers, the sheet and a ruler" width="100%"></p>
+
+<p><img src="gallery/stickers-sheet.webp" alt="The remote with stickers lying on the sheet they came from" width="100%"></p>
+
+<p><img src="gallery/stickers-top.webp" alt="The factory remote with paper stickers put on by hand, a little crooked, from above" width="100%"></p>
 
 <p><img src="gallery/stickers-on.webp" alt="Paper stickers on the factory remote" width="100%"></p>
 
@@ -68,4 +88,4 @@ Take it if you like, 5120 × 3200: [with the letters](wallpaper-afkc.jpg) or [wi
 
 <p><a href="wallpaper.jpg"><img src="gallery/wallpaper.webp" alt="The same wallpaper without the letters" width="100%"></a></p>
 
-<p><a href="../README.md#pictures"><img src="back-link.webp" alt="Back to the app" width="100%"></a></p>
+[Back to the app](../README.md)

@@ -1,6 +1,12 @@
-<p><a href="../README.md#client"><img src="back-link.webp" alt="Back to the app" width="100%"></a></p>
+<div align="center">
 
-# XPPen ACK05: signals, and how to write your own client
+<picture><source media="(prefers-color-scheme: light)" srcset="lockup-light.webp"><img src="lockup-dark.webp" alt="The app icon, a black key with an orange AFKC sticker, and the words コーヒー, Away From Keyboard Club" width="264"></picture>
+
+# Signals of the XPPen ACK05
+
+[App](../README.md) · [Set up the buttons](SETUP.md) · [Stickers](STICKERS.md) · [Gallery](GALLERY.md) · **Your own client**
+
+</div>
 
 What the remote sends when the XPPen program is not running, and the steps that turn it into a client. Everything here was checked on one remote over Bluetooth on macOS 15 unless it says otherwise.
 
@@ -98,4 +104,4 @@ The steps are for macOS. On Linux and Windows only the calls differ. File names 
 - **Two programs**<br>Start your client while the XPPen program is running. It should say that the remote is taken.
 - **Restart**<br>Restart the computer. The client should come back with its permissions.
 
-<p><a href="../README.md#client"><img src="back-link.webp" alt="Back to the app" width="100%"></a></p>
+[Back to the app](../README.md)

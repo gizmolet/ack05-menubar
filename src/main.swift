@@ -180,7 +180,7 @@ final class Row: NSView {
             guard let r = row else { return }; let main = r.lit ? NSColor.selectedMenuItemTextColor : r.dim ? .secondaryLabelColor : .labelColor, side = r.lit ? NSColor.selectedMenuItemTextColor : r.dim ? .labelColor : .secondaryLabelColor
             func put(_ s: String, _ c: NSColor, _ x: (CGFloat) -> CGFloat) { let t = NSAttributedString(string: s, attributes: [.font: Row.font, .foregroundColor: c]), z = t.size(); t.draw(at: NSPoint(x: x(z.width), y: (bounds.height - z.height) / 2)) }
             put(r.texts.0, main) { _ in Row.left }; put(r.texts.1, side) { self.bounds.width - Row.right - $0 }
-            if let p = r.pair { Dial.draw(p, half: r.half, edge: bounds.width - Row.right + Dial.pad, y: 0, height: bounds.height, color: r.lit ? main : .secondaryLabelColor, line: r.lit ? .clear : .separatorColor) }
+            if let p = r.pair { Dial.draw(p, half: r.half, edge: bounds.width - Row.right + Dial.pad, y: 0, height: bounds.height, color: r.lit ? main : .secondaryLabelColor, line: r.lit ? .clear : NSColor.labelColor.withAlphaComponent(0.25))  /* separatorColor all but disappears on the see-through menu */ }
             if r.on, let k = NSImage(systemSymbolName: "checkmark", accessibilityDescription: nil)?.withSymbolConfiguration(NSImage.SymbolConfiguration(pointSize: 10, weight: .bold).applying(.init(paletteColors: [main]))) { k.draw(in: NSRect(x: 15 - k.size.width / 2, y: (bounds.height - k.size.height) / 2, width: k.size.width, height: k.size.height)) }
         }
     }

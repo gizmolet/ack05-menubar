@@ -74,7 +74,7 @@ Set up my XPPen ACK05 remote with https://github.com/gizmolet/ack05-menubar
 
 <p><a href="docs/GALLERY.md#concept-clear"><img src="docs/reveal.webp" alt="Six remotes from above: original, with stickers, concept black, concept aluminium, and two hidden behind big pixels under a button: click to reveal" width="100%"></a></p>
 
-- **[Stickers](docs/STICKERS.md).** The keys come blank, so I drew a set. It is ready to print, with a blank template.
+- **[Stickers](docs/STICKERS.md).** The keys come blank, so I made a set. It is ready to print, with a blank template.
 - **[Gallery](docs/GALLERY.md).** The remotes I would like to buy, two of them hidden above. Renders, not photos.
 - **[Your own client](docs/DEVICE.md).** The signals of the remote, and what to do in which order.
 
